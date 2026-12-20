@@ -40,6 +40,8 @@ public final class HistoryWindow {
             if ("assistant".equals(m.role) && m.toolCalls != null && !m.toolCalls.isEmpty()) {
                 Set<String> need = new HashSet<>();
                 for (ToolCall c : m.toolCalls) need.add(c.id);
+                // 重复的 ID 会被集合合并，不能让一条回复匹配多个调用。
+                if (need.size() != m.toolCalls.size()) continue;
                 List<ChatMessage> block = new ArrayList<>();
                 block.add(m);
                 int j = i + 1;
